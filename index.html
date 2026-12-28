@@ -1,0 +1,56 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<body style="margin: 0; overflow: hidden">
+<canvas id="c" style="display: block; background: rgb(12, 12, 23)"></canvas>
+<script>
+    const ctx = c.getContext('2d');
+    function resize() {
+        c.width = innerWidth;
+        c.height = innerHeight;
+    }
+    resize();
+onresize = resize;
+    let colors =['orange', 'yellow', 'white'];
+    let flies = [];
+    for (let i = 0; i < 50; i++) {
+        flies.push({
+            x: Math.random()* c.width,
+            y: Math.random()* c.height,
+            color: colors[Math.floor(Math.random() * 3)],
+            size: Math.random() * 4 + 1,
+            t: Math.random() * 100,
+        });
+    }
+    function draw() {
+        ctx.clearRect(0, 0, c.width, c.height); 
+        ctx.globalCompositeOperation = 'lighter';
+        
+        for (let f of flies){
+            f.x =f.x + Math.random() * 4 - 2;
+            f.y =f.y + Math.random() * 4 - 2;
+            if(f.x >c.width){
+                f.x = 0;
+            }
+            if(f.x <0){
+                f.x = c.width;
+            }
+            if(f.y <0){
+                f.y = c.height;
+            }
+            if(f.y >c.height){
+                f.y = 0;
+            }
+            ctx.fillStyle = f.color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = f.color;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+            f.t = f.t + 0.007;
+            ctx.globalAlpha = Math.abs(Math.sin(f.t));
+            ctx.fill();
+        }  
+
+        requestAnimationFrame(draw);     // "do it again next frame"
+    }
+
+    draw();
+</script>
